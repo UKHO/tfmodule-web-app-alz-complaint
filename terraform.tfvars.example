@@ -1,0 +1,43 @@
+# Example Terraform variables file
+# Copy this file to terraform.tfvars and customize the values for your deployment
+
+# Azure Subscription Configuration
+subscription_id = "0eaeb992-8461-4308-ab7c-81d9f9b29356"  # Cloud Discovery Alpha - 19732
+
+# Basic Configuration
+resource_group_name     = "rg-myapp-prod-eastus"
+location               = "East US"
+environment            = "prod"
+project_name           = "myapp"
+
+# App Service Configuration
+app_service_name       = "app-myapp-prod-eastus"
+app_service_plan_name  = "asp-myapp-prod-eastus"
+os_type               = "Linux"
+sku_name              = "P1v3"  # Production recommended
+node_version          = "18-lts"
+
+# Monitoring Configuration
+app_insights_name             = "appi-myapp-prod-eastus"
+log_analytics_workspace_name  = "law-myapp-prod-eastus"
+log_retention_days           = 90
+
+# Security Configuration
+key_vault_name = "kv-myapp-prod-eastus-001"  # Must be globally unique
+
+# Network Configuration (Optional)
+enable_private_endpoint = false
+# private_endpoint_subnet_id = "/subscriptions/your-subscription-id/resourceGroups/rg-network/providers/Microsoft.Network/virtualNetworks/vnet-hub/subnets/snet-app-services"
+
+# Tags
+common_tags = {
+  "Environment"    = "Production"
+  "Project"        = "MyApp"
+  "Owner"          = "DevOps Team"
+  "CostCenter"     = "12345"
+  "BusinessUnit"   = "Engineering"
+  "Compliance"     = "ALZ"
+  "CreatedBy"      = "Terraform"
+  "CreatedDate"    = "2025-11-04"
+  "MaintenanceWindow" = "Sunday 02:00-04:00 UTC"
+}
